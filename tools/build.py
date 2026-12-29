@@ -52,6 +52,7 @@ SPOTS = [  # svg group id, key, link, label EN, KR
     ('career-signpost', 'career', 'career/', 'CAREER', '경력')]
 BOX = {'museum': (306.1, 1.5, 458.7, 149.9), 'popup': (108.4, 114.1, 226.1, 246.4), 'event': (591.4, 66.5, 717.6, 185.5),
        'all': (384.4, 194.3, 457.4, 297.8), 'about': (523.5, 213, 615.3, 284), 'career': (623.6, 238.4, 652.2, 289.4)}
+NAME = open(f'{ROOT}/tools/src/name.svg').read()   # made by tools/iso_name.py
 SIL = json.load(open(f'{ROOT}/tools/src/silhouettes.json'))
 SCULPT = 1.2                       # SHAPE THE SPACE size
 SCULPT_AT = (569.4, 283.7)         # scaled from the middle of its bottom edge
@@ -97,7 +98,7 @@ def menu(cls, en, kr, rows):
     li = ''.join(f'<li><a href="{u}" data-key="{k}"><b>{n}</b><span lang="en">{e}</span><i>{r}</i></a></li>' for n, k, u, e, r in rows)
     return f'<section class="menu {cls}"><h2><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
 page('', SITE, f'''<main class="stage">
-<header class="brand"><h1><svg class="logo" viewBox="0 0 372 60" role="img" aria-label="BAEK HYE MI"><defs><linearGradient id="lg" x1="0" y1="10" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#C4E3D7"/><stop offset="1" stop-color="#EAF68A"/></linearGradient></defs><text class="edge" x="4" y="49">BAEK HYE MI</text><text x="3" y="48" fill="url(#lg)">BAEK HYE MI</text></svg></h1><p>SPACE · EXHIBITION DESIGN PORTFOLIO</p></header>
+<header class="brand"><h1>{NAME}</h1></header>
 <div class="mapbox">{build_map()}</div>
 <nav class="menus" aria-label="메뉴">
 {menu('work', 'WORK', '작업', [('00','all','work/','ALL','전체'),('01','museum','work/#museum','MUSEUM','박물관'),('02','popup','work/#popup','POPUP','팝업'),('03','event','work/#event','EVENT','이벤트')])}
