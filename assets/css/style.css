@@ -1,4 +1,4 @@
-:root{--bg:#F0F0F0;--ink:#141414;--sky:#B2D2E4;--lime:#EAF68A;--gray:#646464;--line:#E2E2E2;--kr:"Noto Sans KR",sans-serif}
+:root{--bg:#F0F0F0;--ink:#141414;--sky:#B2D2E4;--gray:#646464;--line:#E2E2E2;--kr:"Noto Sans KR",sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:500;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
@@ -9,10 +9,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 /* ---------- 메인 : 1440x900 화면을 창 크기에 맞춰 통째로 확대/축소 (--u = 디자인 1px) ---------- */
 .home{--u:min(calc(100vw / 1440),calc(100vh / 900));min-height:100vh;display:grid;place-items:center;overflow-x:hidden}
 .stage{position:relative;width:calc(1440*var(--u));height:calc(900*var(--u))}
-.brand{position:absolute;left:calc(76*var(--u));top:calc(66*var(--u));z-index:2;pointer-events:none}
+.brand{position:absolute;left:calc(76.5*var(--u));top:calc(72.1*var(--u));z-index:2;pointer-events:none}
 .brand h1{margin:0}
-.logo{display:block;width:calc(372*var(--u));height:calc(60*var(--u));margin-left:calc(-3*var(--u));overflow:visible;font:900 50px var(--kr);letter-spacing:5px}.logo .edge{fill:var(--ink);stroke:var(--ink);stroke-width:8px;stroke-linejoin:round}
-.brand p{display:inline-block;margin-top:calc(17*var(--u));padding:0 calc(14*var(--u));border:max(1px,var(--u)) solid var(--ink);background:var(--lime);font-size:calc(12*var(--u));line-height:calc(20*var(--u));font-weight:700;letter-spacing:.05em}
+.logo{display:block;width:calc(337.0*var(--u));height:auto;overflow:visible}.logo .tag-line{fill:var(--ink);font:700 12px var(--kr)}
 .mapbox{position:absolute;left:calc(76*var(--u));top:calc(121*var(--u));width:calc(1100*var(--u))}
 .map{display:block;width:100%;height:auto;overflow:visible}
 .map .w{fill:#fff;transition:fill .18s}
@@ -23,7 +22,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 .spot path{transition:fill .18s}
 .spot.on path:not([fill="none"]){fill:var(--sky)}
 .menu{position:absolute;width:calc(220*var(--u));border:max(1px,var(--u)) solid var(--ink);background:#fff;padding:calc(18*var(--u)) calc(15*var(--u)) calc(13*var(--u))}
-.menu.work{left:calc(1062*var(--u));top:calc(508*var(--u));height:calc(180*var(--u))}
+.menu.work{left:calc(1062*var(--u));top:calc(504.5*var(--u));height:calc(180*var(--u))}
 .menu.info{left:calc(1145*var(--u));top:calc(695*var(--u));height:calc(130*var(--u))}
 .menu h2{display:flex;justify-content:space-between;align-items:center;padding:0 calc(12*var(--u));font-size:calc(16*var(--u));line-height:calc(20*var(--u));font-weight:700;letter-spacing:.05em}
 .menu h2 i{font-weight:300;font-size:calc(14*var(--u));letter-spacing:0}
@@ -36,9 +35,10 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 /* ---------- 안쪽 페이지 공통 ---------- */
 .wide,.narrow{position:relative;margin:0 auto;padding:75px 0}
 .wide{width:min(1290px,100% - 48px)}.narrow{width:min(1200px,100% - 48px)}
-.nav{position:absolute;z-index:3;top:28px;right:max(24px,calc((100% - 1200px)/2));display:flex;gap:26px;font:700 13px/1 var(--kr);letter-spacing:1px}
+.nav{position:absolute;z-index:3;top:28px;right:max(24px,calc((100% - 1200px)/2));display:flex;gap:26px;font:500 13px/1 var(--kr);letter-spacing:1px}
 .nav.wide{width:auto;margin:0;padding:0;right:max(24px,calc((100% - 1290px)/2))}
-.nav a{padding:6px 0;border-bottom:2px solid transparent}.nav a:hover,.nav a[aria-current]{border-color:var(--ink)}
+.nav a{padding:6px 0;text-align:center}.nav a:hover,.nav a[aria-current]{font-weight:900;color:var(--sky)}
+.nav a::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:900} /* keeps the width when a word turns bold */
 .title{display:inline-flex;align-items:baseline;gap:14px;font:900 40px/1.1 var(--kr);letter-spacing:1px}
 .title>span{color:var(--sky)}
 .title small{font:500 19px/1 var(--kr);letter-spacing:0}
@@ -46,8 +46,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 
 /* ---------- 작업 목록 ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 32px}
-.chips a{padding:8px 17px;border:1px solid var(--ink);border-radius:99px;background:#fff;font:800 13px/1.3 var(--kr);letter-spacing:.8px;transition:background .15s}
-.chips a:hover{background:var(--sky)}.chips a[aria-current]{background:var(--ink);color:#fff}
+.chips a{position:relative;padding:3.5px 12.5px;border:1px solid var(--ink);border-radius:99px;background:#fff;font:800 13px/1.3 var(--kr);letter-spacing:.8px;transition:background .15s}
+.chips a:hover{background:var(--sky)}.chips a[aria-current]{background:var(--sky)}
+.chips a::after{content:"";position:absolute;inset:-6px -4px} /* easier to tap */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 30px}
 .card{display:block}
 .pic{position:relative;aspect-ratio:41/30;overflow:hidden;border-radius:10px;background:var(--bg)}
@@ -115,14 +116,14 @@ a.card:hover .pic img{transform:scale(1.03)}
  .menu{width:auto;height:auto!important;padding:18px 10px 12px}
  .menu h2{font-size:17px;line-height:1.4;padding:0 12px}.menu h2 i{font-size:14px}.menu ul{margin-top:8px}
  .menu li a{height:44px;font-size:15px;padding:0 12px}.menu li b{width:22px;height:22px;line-height:22px;font-size:11px;margin-right:12px}.menu li i{font-size:14px}
+ .brand{margin-bottom:calc(-70*var(--u))}
  .map{stroke-width:.8}
- .brand p{font-size:12px;line-height:22px;padding:0 10px}
 }
 @media (max-width:760px){
  .wide,.narrow{width:calc(100% - 40px);padding:76px 0 56px}
  .nav,.nav.wide{left:20px;right:20px;top:20px;gap:20px}
  .title{font-size:32px;gap:10px}.title small{font-size:16px}
- .chips{margin:24px 0;gap:7px}.chips a{padding:7px 13px;font-size:12px}
+ .chips{margin:24px 0;gap:7px}.chips a{padding:3px 9.5px;font-size:12px}
  .soon .pic img{padding:8% 8% 24%}.soon .pic span{left:10px;bottom:10px;font-size:9px}
  .cards{gap:24px 12px}.cap{display:block;padding-top:9px}.cap h2{font-size:14px}.cap p{font-size:12px}.cap .tag{display:inline-block}
  .desc h1{font-size:26px}.rows,.pair{gap:10px}.pager{gap:20px;font-size:14px}.icons img{width:46px;height:60px}
