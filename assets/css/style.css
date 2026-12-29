@@ -16,6 +16,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 .mapbox{position:absolute;left:calc(76*var(--u));top:calc(121*var(--u));width:calc(1100*var(--u))}
 .map{display:block;width:100%;height:auto;overflow:visible}
 .map .w{fill:#fff;transition:fill .18s}
+.map #floor-depth path{fill:var(--ink)}
 .map .hit{fill:transparent;stroke:none}
 .spot{cursor:pointer;outline:none}
 .spot.on .w{fill:var(--sky)}
