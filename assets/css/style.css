@@ -22,7 +22,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 .spot path{transition:fill .18s}
 .spot.on path:not([fill="none"]){fill:var(--sky)}
 .menu{position:absolute;width:calc(220*var(--u));border:max(1px,var(--u)) solid var(--ink);background:#fff;padding:calc(18*var(--u)) calc(15*var(--u)) calc(13*var(--u))}
-.menu.work{left:calc(1062*var(--u));top:calc(504.5*var(--u));height:calc(180*var(--u))}
+.menu.work{left:calc(1062*var(--u));top:calc(494*var(--u));height:calc(180*var(--u))}
 .menu.info{left:calc(1145*var(--u));top:calc(695*var(--u));height:calc(130*var(--u))}
 .menu h2{display:flex;justify-content:space-between;align-items:center;padding:0 calc(12*var(--u));font-size:calc(16*var(--u));line-height:calc(20*var(--u));font-weight:700;letter-spacing:.05em}
 .menu h2 i{font-weight:300;font-size:calc(14*var(--u));letter-spacing:0}

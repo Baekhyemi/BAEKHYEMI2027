@@ -96,15 +96,15 @@ def build(font,x0,y0,cap,depth,gap,word,front,side,top,text='BAEK HYE MI',sw=.9)
     return f'<g stroke="#141414" stroke-width="{sw}" stroke-linejoin="round">{"".join(o)}</g>',u
 if __name__=='__main__':
     # run from the repo root: python3 tools/iso_name.py  (needs: pip install fonttools shapely)
-    # lined up with the map: name = left corner (77.5) to the notch (409.2), tagline = left corner to the peak (368.7)
+    # lined up with the map: name = left corner (77.5) to the notch (409.2), tagline = front edge of the B to the peak (368.7)
     K=(409.2-77.5)/436.2                        # 436.2 = width of the name at size 1
     x0,cap,depth=77.5+14.72*K,62*K,17*K
     y0=323.2+(136.5-x0)*S/C-23                  # tagline floats 32 above the tree at x=136.5
     g,u=build('tools/src/name-font.ttf',x0,y0,cap,depth,5*K,17*K,'#fff','#B2D2E4','#B2D2E4')
     l,t=x0-depth*C-1,y0-u*S-cap-depth*S-1
-    # tagline under the name, on the same slanted plane from the map's left corner to its peak
-    n=(368.7-77.5)/C
-    tag=(f'<text class="tag-line" transform="matrix({C:.4f} -.5 0 1 77.5 {y0+23+(x0-77.5)*S/C:.1f})" textLength="{n:.1f}" lengthAdjust="spacing">'
+    # tagline under the name, on the same slanted plane from the front edge of the B to the map's peak
+    n=(368.7-x0+.5)/C
+    tag=(f'<text class="tag-line" transform="matrix({C:.4f} -.5 0 1 {x0-.5:.1f} {y0+23:.1f})" textLength="{n:.1f}" lengthAdjust="spacing">'
          'SPACE · EXHIBITION DESIGN PORTFOLIO</text>')
     w,h=x0+u*C+1-l,y0+34-t
     open('tools/src/name.svg','w').write(f'<svg class="logo" viewBox="{l:.1f} {t:.1f} {w:.1f} {h:.1f}" role="img" aria-label="BAEK HYE MI, SPACE · EXHIBITION DESIGN PORTFOLIO">{g}{tag}</svg>')
