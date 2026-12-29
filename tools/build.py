@@ -77,7 +77,7 @@ def group_span(svg, gid):
 def build_map():
     svg = open(f'{ROOT}/tools/src/map.svg', encoding='utf-8').read()
     svg = re.sub(r' d="([^"]*)"', slim, svg)
-    svg = re.sub(r' stroke="#1A1A1A" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"', '', svg)
+    svg = re.sub(r' stroke="#141414" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"', '', svg)
     svg = svg.replace(' fill="#FFFFFF"', ' class="w"')
     for gid, key, url, en, kr in SPOTS:
         a, b = group_span(svg, gid); g = svg[a:b]
@@ -89,7 +89,7 @@ def build_map():
         g = f'<a class="spot" data-key="{key}" href="{url}" aria-label="{en} {kr}">{hit}{g}</a>'
         svg = svg[:a] + g + svg[b:]
     svg = re.sub(r'>\s+<', '><', svg)
-    return svg.replace('<svg ', '<svg class="map" role="group" aria-label="포트폴리오 지도" stroke="#1A1A1A" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" ', 1).replace(' width="850" height="499"', '', 1)
+    return svg.replace('<svg ', '<svg class="map" role="group" aria-label="포트폴리오 지도" stroke="#141414" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" ', 1).replace(' width="850" height="499"', '', 1)
 
 def menu(cls, en, kr, rows):
     li = ''.join(f'<li><a href="{u}" data-key="{k}"><b>{n}</b><span lang="en">{e}</span><i>{r}</i></a></li>' for n, k, u, e, r in rows)
