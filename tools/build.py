@@ -1,10 +1,11 @@
 """content/*.json + tools/src/map.svg  ->  HTML pages.  Run:  python3 tools/build.py"""
-import json, os, re, shutil
+import hashlib, json, os, re, shutil
 from html import escape as h
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda n: json.load(open(f'{ROOT}/content/{n}.json', encoding='utf-8'))
 projects, career, about = load('projects'), load('career'), load('about')
 CATS = {'museum': ('MUSEUM', '박물관'), 'popup': ('POP-UP', '팝업'), 'event': ('EVENT', '이벤트')}
+VER = hashlib.md5(b''.join(open(f'{ROOT}/assets/{f}', 'rb').read() for f in ('css/style.css', 'js/main.js', 'js/work.js'))).hexdigest()[:8]  # new address after every design change, so browsers don't show the old one
 SITE = '백혜미 | 공간 · 전시 디자이너'
 
 def page(path, title, body, active='', cls='', js='', image='assets/img/og.png'):
@@ -27,11 +28,11 @@ def page(path, title, body, active='', cls='', js='', image='assets/img/og.png')
 <link rel="icon" href="{up}assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@300;500;700;900&family=Noto+Sans:wght@800&display=swap">
-<link rel="stylesheet" href="{up}assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="{up}assets/css/style.css?v={VER}">
 </head>
 <body class="{cls}">
-{top}{body}{f'<script src="{up}assets/js/{js}"></script>' if js else ''}
+{top}{body}{f'<script src="{up}assets/js/{js}?v={VER}"></script>' if js else ''}
 </body>
 </html>
 '''
@@ -76,7 +77,7 @@ def group_span(svg, gid):
 def build_map():
     svg = open(f'{ROOT}/tools/src/map.svg', encoding='utf-8').read()
     svg = re.sub(r' d="([^"]*)"', slim, svg)
-    svg = re.sub(r' stroke="#1A1A1A" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"', '', svg)
+    svg = re.sub(r' stroke="#141414" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"', '', svg)
     svg = svg.replace(' fill="#FFFFFF"', ' class="w"')
     for gid, key, url, en, kr in SPOTS:
         a, b = group_span(svg, gid); g = svg[a:b]
@@ -88,15 +89,14 @@ def build_map():
         g = f'<a class="spot" data-key="{key}" href="{url}" aria-label="{en} {kr}">{hit}{g}</a>'
         svg = svg[:a] + g + svg[b:]
     svg = re.sub(r'>\s+<', '><', svg)
-    return svg.replace('<svg ', '<svg class="map" role="group" aria-label="포트폴리오 지도" stroke="#1A1A1A" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" ', 1).replace(' width="850" height="499"', '', 1)
+    return svg.replace('<svg ', '<svg class="map" role="group" aria-label="포트폴리오 지도" stroke="#141414" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" ', 1).replace(' width="850" height="499"', '', 1)
 
 def menu(cls, en, kr, rows):
     li = ''.join(f'<li><a href="{u}" data-key="{k}"><b>{n}</b><span lang="en">{e}</span><i>{r}</i></a></li>' for n, k, u, e, r in rows)
     return f'<section class="menu {cls}"><h2><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
-tips = ''.join(f'<span class="tip" data-key="{k}" style="left:{(BOX[k][0]+BOX[k][2])/2/8.5:.2f}%;top:{BOX[k][1]/4.99:.2f}%">{e} <i>{r}</i></span>' for _, k, _, e, r in SPOTS)
 page('', SITE, f'''<main class="stage">
 <header class="brand"><h1><svg class="logo" viewBox="0 0 372 60" role="img" aria-label="BAEK HYE MI"><defs><linearGradient id="lg" x1="0" y1="10" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#C4E3D7"/><stop offset="1" stop-color="#EAF68A"/></linearGradient></defs><text class="edge" x="4" y="49">BAEK HYE MI</text><text x="3" y="48" fill="url(#lg)">BAEK HYE MI</text></svg></h1><p>SPACE · EXHIBITION DESIGN PORTFOLIO</p></header>
-<div class="mapbox">{build_map()}{tips}</div>
+<div class="mapbox">{build_map()}</div>
 <nav class="menus" aria-label="메뉴">
 {menu('work', 'WORK', '작업', [('00','all','work/','ALL','전체'),('01','museum','work/#museum','MUSEUM','박물관'),('02','popup','work/#popup','POPUP','팝업'),('03','event','work/#event','EVENT','이벤트')])}
 {menu('info', 'INFO', '정보', [('04','about','about/','ABOUT','소개'),('05','career','career/','CAREER','경력')])}
@@ -141,22 +141,22 @@ for i, p in enumerate(real):
 </main>''', 'WORK', 'sub', image=f'assets/img/work/{p["id"]}/thumb.webp')
 
 # ---------- about ----------
-def col(en, kr, items, dark=''):
+def col(en, kr, items):
     li = ''.join(f'<li><time>{d}</time><p>{h(n)}{f" <small>{h(s)}</small>" if s else ""}</p></li>' for d, n, s in items)
-    return f'<section><h2 class="{dark}"><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
+    return f'<section><h2><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
 A = about
 page('about/', f'ABOUT | {SITE}', f'''<main class="narrow about">
 {heading('ABOUT', '소개')}
 <p class="role">SPACE · EXHIBITION DESIGNER</p>
 <div class="who"><div><h2>{A['name']}</h2><p class="en">{A['nameEn']}</p><p class="birth">{A['birth']}</p></div><p class="headline">{'<br>'.join(map(h, A['headline']))}</p></div>
 <dl class="contact"><div><dt>MOBILE</dt><dd><a href="tel:{A['mobile'].replace(' ', '')}">{A['mobile']}</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:{A['email']}">{A['email']}</a></dd></div></dl>
-<div class="cols">{col('EDUCATION', '학력', A['education'])}{col('LICENSE', '자격증', A['license'])}{col('CAREER', '경력', A['career'], 'dark')}</div>
+<div class="cols">{col('EDUCATION', '학력', A['education'])}{col('LICENSE', '자격증', A['license'])}{col('CAREER', '경력', A['career'])}</div>
 </main>''', 'ABOUT', 'sub')
 
 # ---------- career ----------
 def row(r):
     d, t, s, tag, pid = r
-    en = ' class="long"' if len(t) > 26 and re.search('[가-힣]', t) and '/' not in t else '' if re.search('[가-힣]', t) else ' class="en"'
+    en = ' class="long"' if len(re.findall('[가-힣]', t)) > 20 else '' if re.search('[가-힣]', t) else ' class="en"'
     inner = f'<time>{d}</time><p{en}>{h(t)}{f"<small>/ {h(s)}</small>" if s else ""}</p><span class="tag">{tag}</span>'
     return f'<li><a href="../work/{pid}/">{inner}</a></li>' if pid else f'<li><div>{inner}</div></li>'
 tickets = ''.join(f'''<section class="ticket{' now' if c.get('now') else ''}"><div class="stub"><b>{c['set']}</b><p>{c['from']}<br> <span>- {c['to']}</span></p></div>
