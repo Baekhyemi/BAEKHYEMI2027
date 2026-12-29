@@ -19,7 +19,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 .map #floor-depth path{fill:var(--ink)}
 .map .hit{fill:transparent;stroke:none}
 .spot{cursor:pointer;outline:none}
-.spot.on .w{fill:var(--sky)}
+.map .fill{fill:transparent;stroke:none}
+.spot path{transition:fill .18s}
+.spot.on path:not([fill="none"]){fill:var(--sky)}
 .menu{position:absolute;width:calc(220*var(--u));border:max(1px,var(--u)) solid var(--ink);background:#fff;padding:calc(18*var(--u)) calc(15*var(--u)) calc(13*var(--u))}
 .menu.work{left:calc(1062*var(--u));top:calc(508*var(--u));height:calc(180*var(--u))}
 .menu.info{left:calc(1145*var(--u));top:calc(695*var(--u));height:calc(130*var(--u))}
@@ -45,8 +47,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 /* ---------- 작업 목록 ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 32px}
 .chips a{padding:8px 17px;border:1px solid var(--ink);border-radius:99px;background:#fff;font:800 13px/1.3 var(--kr);letter-spacing:.8px;transition:background .15s}
-.chips i{margin-left:3px;font-weight:500;color:var(--gray)}
-.chips a:hover{background:var(--sky)}.chips a[aria-current]{background:var(--ink);color:#fff}.chips a[aria-current] i{color:var(--bg)}
+.chips a:hover{background:var(--sky)}.chips a[aria-current]{background:var(--ink);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 30px}
 .card{display:block}
 .pic{position:relative;aspect-ratio:41/30;overflow:hidden;border-radius:10px;background:var(--bg)}
