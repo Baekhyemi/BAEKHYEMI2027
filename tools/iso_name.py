@@ -111,3 +111,10 @@ if __name__=='__main__':
     w,h=x0+u*C+1-l,y0+G+4-t
     open('tools/src/name.svg','w').write(f'<svg class="logo" viewBox="{l:.1f} {t:.1f} {w:.1f} {h:.1f}" role="img" aria-label="BAEK HYE MI, SPACE · EXHIBITION DESIGN PORTFOLIO">{g}{tag}</svg>')
     print('css: left %.1f top %.1f width %.1f height %.1f'%(l,t,w,h))
+
+    # browser-tab icon: the B of the name, with thicker lines so it reads at 16 px
+    cap,depth,sw=44,11,3.4
+    b,u=build('tools/src/name-font.ttf',0,0,cap,depth,0,0,'#fff','#B2D2E4','#B2D2E4',text='B',sw=sw)
+    left,right,top,bottom=-depth*C,u*C,-u*S-cap-depth*S+6,0
+    cx,cy,half=(left+right)/2,(top+bottom)/2,max(right-left,bottom-top)/2+sw/2
+    open('assets/img/favicon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{cx-half:.1f} {cy-half:.1f} {2*half:.1f} {2*half:.1f}">{b}</svg>')
