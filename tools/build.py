@@ -28,7 +28,7 @@ def page(path, title, body, active='', cls='', js='', image='assets/img/og.png')
 <link rel="icon" href="{up}assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@300;500;700;900&family=Noto+Sans:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="{up}assets/css/style.css?v={VER}">
 </head>
 <body class="{cls}">
@@ -156,7 +156,7 @@ page('about/', f'ABOUT | {SITE}', f'''<main class="narrow about">
 # ---------- career ----------
 def row(r):
     d, t, s, tag, pid = r
-    en = ' class="long"' if len(t) > 26 and re.search('[가-힣]', t) and '/' not in t else '' if re.search('[가-힣]', t) else ' class="en"'
+    en = ' class="long"' if len(re.findall('[가-힣]', t)) > 20 else '' if re.search('[가-힣]', t) else ' class="en"'
     inner = f'<time>{d}</time><p{en}>{h(t)}{f"<small>/ {h(s)}</small>" if s else ""}</p><span class="tag">{tag}</span>'
     return f'<li><a href="../work/{pid}/">{inner}</a></li>' if pid else f'<li><div>{inner}</div></li>'
 tickets = ''.join(f'''<section class="ticket{' now' if c.get('now') else ''}"><div class="stub"><b>{c['set']}</b><p>{c['from']}<br> <span>- {c['to']}</span></p></div>
