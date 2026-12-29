@@ -11,7 +11,7 @@ SITE = '백혜미 | 공간 · 전시 디자이너'
 def page(path, title, body, active='', cls='', js='', image='assets/img/og.png'):
     up = '../' * path.count('/')
     wide = 'wide' if active == 'WORK' else ''
-    nav = ''.join(f'<a href="{up}{u}"{" aria-current=page" if k == active else ""}>{k}</a>' for k, u in
+    nav = ''.join(f'<a data-t="{k}" href="{up}{u}"{" aria-current=page" if k == active else ""}>{k}</a>' for k, u in
                   [('MAIN', ''), ('WORK', 'work/'), ('ABOUT', 'about/'), ('CAREER', 'career/')])
     nav = nav.replace('href=""', 'href="./"')
     top = '' if active == 'MAIN' else f'<nav class="nav {wide}" aria-label="메뉴">{nav}</nav>'
