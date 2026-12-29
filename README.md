@@ -1,6 +1,6 @@
-# BAEKHYEMI2027
+# 백혜미 포트폴리오
 
-공간 · 전시 디자이너 백혜미의 포트폴리오. 주소: https://baekhyemi.github.io/BAEKHYEMI2027/
+공간 · 전시 디자이너 백혜미의 포트폴리오. 주소: https://baekhyemi.github.io/
 
 - `content/` 글 내용 (작업 목록, 소개, 경력)
 - `assets/` 이미지, 디자인(CSS), 동작(JS)
