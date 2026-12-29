@@ -39,9 +39,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 .nav{position:absolute;z-index:3;top:28px;right:max(24px,calc((100% - 1200px)/2));display:flex;gap:26px;font:700 13px/1 var(--kr);letter-spacing:1px}
 .nav.wide{width:auto;margin:0;padding:0;right:max(24px,calc((100% - 1290px)/2))}
 .nav a{padding:6px 0;border-bottom:2px solid transparent}.nav a:hover,.nav a[aria-current]{border-color:var(--ink)}
-.title{display:inline-flex;align-items:baseline;gap:20px;font:900 64px/1.1 var(--kr);letter-spacing:1px}
+.title{display:inline-flex;align-items:baseline;gap:14px;font:900 40px/1.1 var(--kr);letter-spacing:1px}
 .title>span{color:var(--sky)}
-.title small{font:500 26px/1 var(--kr);letter-spacing:0}
+.title small{font:500 19px/1 var(--kr);letter-spacing:0}
 .tag{flex:none;padding:3px 7px;border:.8px solid var(--ink);border-radius:8px;font:700 9px/12px var(--kr);letter-spacing:.5px}
 
 /* ---------- 작업 목록 ---------- */
@@ -121,7 +121,7 @@ a.card:hover .pic img{transform:scale(1.03)}
 @media (max-width:760px){
  .wide,.narrow{width:calc(100% - 40px);padding:76px 0 56px}
  .nav,.nav.wide{left:20px;right:20px;top:20px;gap:20px}
- .title{font-size:42px;gap:12px}.title small{font-size:19px}
+ .title{font-size:32px;gap:10px}.title small{font-size:16px}
  .chips{margin:24px 0;gap:7px}.chips a{padding:7px 13px;font-size:12px}
  .soon .pic img{padding:8% 8% 24%}.soon .pic span{left:10px;bottom:10px;font-size:9px}
  .cards{gap:24px 12px}.cap{display:block;padding-top:9px}.cap h2{font-size:14px}.cap p{font-size:12px}.cap .tag{display:inline-block}
