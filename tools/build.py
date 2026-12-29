@@ -10,11 +10,10 @@ SITE = '백혜미 | 공간 · 전시 디자이너'
 
 def page(path, title, body, active='', cls='', js='', image='assets/img/og.png'):
     up = '../' * path.count('/')
-    wide = 'wide' if active == 'WORK' else ''
     nav = ''.join(f'<a data-t="{k}" href="{up}{u}"{" aria-current=page" if k == active else ""}>{k}</a>' for k, u in
                   [('MAIN', ''), ('WORK', 'work/'), ('ABOUT', 'about/'), ('CAREER', 'career/')])
     nav = nav.replace('href=""', 'href="./"')
-    top = '' if active == 'MAIN' else f'<nav class="nav {wide}" aria-label="메뉴">{nav}</nav>'
+    top = '' if active == 'MAIN' else f'<nav class="nav" aria-label="메뉴">{nav}</nav>'
     out = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -114,7 +113,7 @@ def card(p):
         return f'<li data-cat="{p["cat"]}"><div class="card soon"><div class="pic"><img src="../assets/img/line-{p["cat"]}.svg" alt=""><span>COMING SOON</span></div>{txt}</div></li>'
     return f'<li data-cat="{p["cat"]}"><a class="card" href="{p["id"]}/"><div class="pic"><img src="../assets/img/work/{p["id"]}/thumb.webp" alt="" loading="lazy"></div>{txt}</a></li>'
 chips = ''.join(f'<a href="#{k}" data-cat="{k}">{e}</a>' for k, e in [('all', 'ALL')] + [(k, v[0]) for k, v in CATS.items()])
-page('work/', f'WORK | {SITE}', f'''<main class="wide">
+page('work/', f'WORK | {SITE}', f'''<main class="page">
 {heading('WORK', '<span id="cat-kr">전체</span>')}
 <div class="chips" role="group" aria-label="분류">{chips}</div>
 <ul class="cards">{''.join(map(card, projects))}</ul>
@@ -134,7 +133,7 @@ for i, p in enumerate(real):
         rows += f'<div class="row {"pair" if len(r["files"]) > 1 else ""} {r["side"]}">{ims}</div>'
     icons = ''.join(f'<img src="../../assets/img/icon/{n}.webp" width="61" height="80" alt="{ICON[n-1]}">' for n in p['icons'])
     prev, nxt = real[i-1], real[(i+1) % len(real)]
-    page(f'work/{p["id"]}/', f'{p["title"]} | {SITE}', f'''<main class="wide project">
+    page(f'work/{p["id"]}/', f'{p["title"]} | {SITE}', f'''<main class="page project">
 <a class="back" href="../#{p['cat']}">← {CATS[p['cat']][0]} <i>{CATS[p['cat']][1]}</i></a>
 <img class="hero" src="{b}main.webp" width="{p['size'][0]}" height="{p['size'][1]}" alt="{h(p['title'])} 전경">
 <header class="desc"><div><h1>{h(p['title'])}</h1><p>{h(p['sub'])}</p></div>
@@ -148,7 +147,7 @@ def col(en, kr, items):
     li = ''.join(f'<li><time>{d}</time><p>{h(n)}{f" <small>{h(s)}</small>" if s else ""}</p></li>' for d, n, s in items)
     return f'<section><h2><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
 A = about
-page('about/', f'ABOUT | {SITE}', f'''<main class="narrow about">
+page('about/', f'ABOUT | {SITE}', f'''<main class="page about">
 {heading('ABOUT', '소개')}
 <div class="who"><div><h2>{A['name']}</h2><p class="en">{A['nameEn']}</p><p class="birth">{A['birth']}</p></div><p class="headline">{'<br>'.join(map(h, A['headline']))}</p></div>
 <dl class="contact"><div><dt>MOBILE</dt><dd><a href="tel:{A['mobile'].replace(' ', '')}">{A['mobile']}</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:{A['email']}">{A['email']}</a></dd></div></dl>
@@ -163,5 +162,5 @@ def row(r):
     return f'<li><a href="../work/{pid}/">{inner}</a></li>' if pid else f'<li><div>{inner}</div></li>'
 tickets = ''.join(f'''<section class="ticket{' now' if c.get('now') else ''}"><div class="stub"><b>{c['set']}</b><p>{c['from']}<br> <span>- {c['to']}</span></p></div>
 <div class="body"><h2>{c['name']} <small>{c['en']}</small></h2><div class="lists{' two' if len(c['cols']) > 1 else ''}">{''.join('<ul>' + ''.join(map(row, l)) + '</ul>' for l in c['cols'])}</div></div></section>''' for c in career)
-page('career/', f'CAREER | {SITE}', f'<main class="narrow career">{heading("CAREER", "경력")}{tickets}</main>', 'CAREER', 'sub')
+page('career/', f'CAREER | {SITE}', f'<main class="page career">{heading("CAREER", "경력")}{tickets}</main>', 'CAREER', 'sub')
 print('built', len(real), 'project pages')
