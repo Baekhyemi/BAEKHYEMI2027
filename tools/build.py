@@ -141,16 +141,16 @@ for i, p in enumerate(real):
 </main>''', 'WORK', 'sub', image=f'assets/img/work/{p["id"]}/thumb.webp')
 
 # ---------- about ----------
-def col(en, kr, items, dark=''):
+def col(en, kr, items):
     li = ''.join(f'<li><time>{d}</time><p>{h(n)}{f" <small>{h(s)}</small>" if s else ""}</p></li>' for d, n, s in items)
-    return f'<section><h2 class="{dark}"><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
+    return f'<section><h2><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
 A = about
 page('about/', f'ABOUT | {SITE}', f'''<main class="narrow about">
 {heading('ABOUT', '소개')}
 <p class="role">SPACE · EXHIBITION DESIGNER</p>
 <div class="who"><div><h2>{A['name']}</h2><p class="en">{A['nameEn']}</p><p class="birth">{A['birth']}</p></div><p class="headline">{'<br>'.join(map(h, A['headline']))}</p></div>
 <dl class="contact"><div><dt>MOBILE</dt><dd><a href="tel:{A['mobile'].replace(' ', '')}">{A['mobile']}</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:{A['email']}">{A['email']}</a></dd></div></dl>
-<div class="cols">{col('EDUCATION', '학력', A['education'])}{col('LICENSE', '자격증', A['license'])}{col('CAREER', '경력', A['career'], 'dark')}</div>
+<div class="cols">{col('EDUCATION', '학력', A['education'])}{col('LICENSE', '자격증', A['license'])}{col('CAREER', '경력', A['career'])}</div>
 </main>''', 'ABOUT', 'sub')
 
 # ---------- career ----------
