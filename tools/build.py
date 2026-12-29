@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda n: json.load(open(f'{ROOT}/content/{n}.json', encoding='utf-8'))
 projects, career, about = load('projects'), load('career'), load('about')
 CATS = {'museum': ('MUSEUM', '박물관'), 'popup': ('POP-UP', '팝업'), 'event': ('EVENT', '이벤트')}
-VER = hashlib.md5(b''.join(open(f'{ROOT}/assets/{f}', 'rb').read() for f in ('css/style.css', 'js/main.js', 'js/work.js'))).hexdigest()[:8]  # new address after every design change, so browsers don't show the old one
+VER = hashlib.md5(b''.join(open(f'{ROOT}/assets/{f}', 'rb').read() for f in ('css/style.css', 'js/main.js', 'js/work.js', 'img/favicon.svg'))).hexdigest()[:8]  # new address after every design change, so browsers don't show the old one
 SITE = '백혜미 | 공간 · 전시 디자이너'
 
 def page(path, title, body, active='', cls='', js='', image='assets/img/og.png'):
@@ -25,7 +25,7 @@ def page(path, title, body, active='', cls='', js='', image='assets/img/og.png')
 <meta property="og:title" content="{h(title)}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://baekhyemi.github.io/{image}">
-<link rel="icon" href="{up}assets/img/favicon.svg">
+<link rel="icon" href="{up}assets/img/favicon.svg?v={VER}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;600;700;800;900&display=swap">
