@@ -99,8 +99,8 @@ if __name__=='__main__':
     # lined up with the map: name = left corner (77.5) to the notch (409.2), tagline = front edge of the B to the peak (368.7)
     K=(409.2-77.5)/436.2                        # 436.2 = width of the name at size 1
     x0,cap,depth=77.5+14.72*K,62*K,17*K
-    G=37.2                                      # name baseline to tagline baseline (28.4 of clear space)
-    y0=323.2+(136.5-x0)*S/C-G                  # tagline floats 32 above the tree at x=136.5
+    G=31.2                                      # name baseline to tagline baseline
+    y0=317.2+(136.5-x0)*S/C-G                   # tagline floats 38 above the tree at x=136.5
     g,u=build('tools/src/name-font.ttf',x0,y0,cap,depth,5*K,17*K,'#fff','#B2D2E4','#B2D2E4')
     l,t=x0-depth*C-1,y0-u*S-cap-depth*S-1
     # tagline under the name, on the same slanted plane from the front edge of the B to the map's peak
