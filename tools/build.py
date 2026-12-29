@@ -150,7 +150,6 @@ def col(en, kr, items):
 A = about
 page('about/', f'ABOUT | {SITE}', f'''<main class="narrow about">
 {heading('ABOUT', '소개')}
-<p class="role">SPACE · EXHIBITION DESIGNER</p>
 <div class="who"><div><h2>{A['name']}</h2><p class="en">{A['nameEn']}</p><p class="birth">{A['birth']}</p></div><p class="headline">{'<br>'.join(map(h, A['headline']))}</p></div>
 <dl class="contact"><div><dt>MOBILE</dt><dd><a href="tel:{A['mobile'].replace(' ', '')}">{A['mobile']}</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:{A['email']}">{A['email']}</a></dd></div></dl>
 <div class="cols">{col('EDUCATION', '학력', A['education'])}{col('LICENSE', '자격증', A['license'])}{col('CAREER', '경력', A['career'])}</div>
