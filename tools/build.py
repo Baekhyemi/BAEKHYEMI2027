@@ -1,10 +1,11 @@
 """content/*.json + tools/src/map.svg  ->  HTML pages.  Run:  python3 tools/build.py"""
-import json, os, re, shutil
+import hashlib, json, os, re, shutil
 from html import escape as h
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda n: json.load(open(f'{ROOT}/content/{n}.json', encoding='utf-8'))
 projects, career, about = load('projects'), load('career'), load('about')
 CATS = {'museum': ('MUSEUM', '박물관'), 'popup': ('POP-UP', '팝업'), 'event': ('EVENT', '이벤트')}
+VER = hashlib.md5(b''.join(open(f'{ROOT}/assets/{f}', 'rb').read() for f in ('css/style.css', 'js/main.js', 'js/work.js'))).hexdigest()[:8]  # new address after every design change, so browsers don't show the old one
 SITE = '백혜미 | 공간 · 전시 디자이너'
 
 def page(path, title, body, active='', cls='', js='', image='assets/img/og.png'):
@@ -28,10 +29,10 @@ def page(path, title, body, active='', cls='', js='', image='assets/img/og.png')
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@300;500;700;900&family=Noto+Sans:wght@800&display=swap">
-<link rel="stylesheet" href="{up}assets/css/style.css">
+<link rel="stylesheet" href="{up}assets/css/style.css?v={VER}">
 </head>
 <body class="{cls}">
-{top}{body}{f'<script src="{up}assets/js/{js}"></script>' if js else ''}
+{top}{body}{f'<script src="{up}assets/js/{js}?v={VER}"></script>' if js else ''}
 </body>
 </html>
 '''
@@ -93,10 +94,9 @@ def build_map():
 def menu(cls, en, kr, rows):
     li = ''.join(f'<li><a href="{u}" data-key="{k}"><b>{n}</b><span lang="en">{e}</span><i>{r}</i></a></li>' for n, k, u, e, r in rows)
     return f'<section class="menu {cls}"><h2><span lang="en">{en}</span><i>{kr}</i></h2><ul>{li}</ul></section>'
-tips = ''.join(f'<span class="tip" data-key="{k}" style="left:{(BOX[k][0]+BOX[k][2])/2/8.5:.2f}%;top:{BOX[k][1]/4.99:.2f}%">{e} <i>{r}</i></span>' for _, k, _, e, r in SPOTS)
 page('', SITE, f'''<main class="stage">
 <header class="brand"><h1><svg class="logo" viewBox="0 0 372 60" role="img" aria-label="BAEK HYE MI"><defs><linearGradient id="lg" x1="0" y1="10" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#C4E3D7"/><stop offset="1" stop-color="#EAF68A"/></linearGradient></defs><text class="edge" x="4" y="49">BAEK HYE MI</text><text x="3" y="48" fill="url(#lg)">BAEK HYE MI</text></svg></h1><p>SPACE · EXHIBITION DESIGN PORTFOLIO</p></header>
-<div class="mapbox">{build_map()}{tips}</div>
+<div class="mapbox">{build_map()}</div>
 <nav class="menus" aria-label="메뉴">
 {menu('work', 'WORK', '작업', [('00','all','work/','ALL','전체'),('01','museum','work/#museum','MUSEUM','박물관'),('02','popup','work/#popup','POPUP','팝업'),('03','event','work/#event','EVENT','이벤트')])}
 {menu('info', 'INFO', '정보', [('04','about','about/','ABOUT','소개'),('05','career','career/','CAREER','경력')])}
