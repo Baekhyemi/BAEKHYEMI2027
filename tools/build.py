@@ -24,7 +24,7 @@ def page(path, title, body, active='', cls='', js='', image='assets/img/og.png')
 <meta name="description" content="공간 · 전시 디자이너 백혜미의 포트폴리오. 박물관 전시, 팝업, 이벤트 공간 작업을 모았습니다.">
 <meta property="og:title" content="{h(title)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://baekhyemi.github.io/BAEKHYEMI2027/{image}">
+<meta property="og:image" content="https://baekhyemi.github.io/{image}">
 <link rel="icon" href="{up}assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
