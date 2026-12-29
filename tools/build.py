@@ -52,6 +52,7 @@ SPOTS = [  # svg group id, key, link, label EN, KR
     ('career-signpost', 'career', 'career/', 'CAREER', '경력')]
 BOX = {'museum': (306.1, 1.5, 458.7, 149.9), 'popup': (108.4, 114.1, 226.1, 246.4), 'event': (591.4, 66.5, 717.6, 185.5),
        'all': (384.4, 194.3, 457.4, 297.8), 'about': (523.5, 213, 615.3, 284), 'career': (623.6, 238.4, 652.2, 289.4)}
+SIL = json.load(open(f'{ROOT}/tools/src/silhouettes.json'))
 SCULPT = 1.2                       # SHAPE THE SPACE size
 SCULPT_AT = (569.4, 283.7)         # scaled from the middle of its bottom edge
 SCULPT_MOVE = (0, 0)
@@ -82,6 +83,7 @@ def build_map():
     for gid, key, url, en, kr in SPOTS:
         a, b = group_span(svg, gid); g = svg[a:b]
         x0, y0, x1, y1 = BOX[key]
+        g = f'<path class="fill" d="{SIL[key]}"/>' + g      # whole shape behind the lines: colours windows and openings on hover
         if key == 'about':
             cx, cy = SCULPT_AT; mx, my = SCULPT_MOVE
             g = f'<g transform="translate({cx+mx:.2f} {cy+my:.2f}) scale({SCULPT}) translate({-cx} {-cy})" stroke-width="{0.5/SCULPT:.3f}">{g}</g>'
@@ -110,7 +112,7 @@ def card(p):
     if p.get('soon'):
         return f'<li data-cat="{p["cat"]}"><div class="card soon"><div class="pic"><img src="../assets/img/line-{p["cat"]}.svg" alt=""><span>COMING SOON</span></div>{txt}</div></li>'
     return f'<li data-cat="{p["cat"]}"><a class="card" href="{p["id"]}/"><div class="pic"><img src="../assets/img/work/{p["id"]}/thumb.webp" alt="" loading="lazy"></div>{txt}</a></li>'
-chips = ''.join(f'<a href="#{k}" data-cat="{k}">{e} <i>{sum(k in ("all", p["cat"]) for p in projects)}</i></a>' for k, e in [('all', 'ALL')] + [(k, v[0]) for k, v in CATS.items()])
+chips = ''.join(f'<a href="#{k}" data-cat="{k}">{e}</a>' for k, e in [('all', 'ALL')] + [(k, v[0]) for k, v in CATS.items()])
 page('work/', f'WORK | {SITE}', f'''<main class="wide">
 {heading('WORK', '<span id="cat-kr">전체</span>')}
 <div class="chips" role="group" aria-label="분류">{chips}</div>
